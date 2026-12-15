@@ -378,6 +378,7 @@
       background: var(--accent-color);
       color: #fff;
     }
+
     
     footer {
       border-top: 1px solid var(--border-color);
@@ -388,7 +389,11 @@
       text-align: center;
     }
 
-    @media (max-width: 650px) {
+
+     @media (max-width: 650px) {
+  .tarjeta-recomendacion {
+    flex: 0 0 85%;
+      }
       .hero-cabecera {
         height: 300px;
       }
@@ -1003,9 +1008,6 @@ rápidos o duros no tienen por qué ser musculosos, gráciles ni corpulentos. Al
           <span>Misterio, horror e investigación</span>
         </a>
       </div>
-       
-    </article>
-    </main>   
 
       <div class="carrusel-controles">
         <button type="button" aria-label="Anterior">&#8592;</button>
@@ -1013,10 +1015,42 @@ rápidos o duros no tienen por qué ser musculosos, gráciles ni corpulentos. Al
       </div>
     </div>
   </section>
-        
-  <footer>
-    ARCHIVO DE ROL · BIBLIOTECA PERSONAL
-  </footer>
+</article>
+</main>   
   
+<footer>
+  ARCHIVO DE ROL · BIBLIOTECA PERSONAL
+</footer>
+
+  const carrusel = document.querySelector("#carrusel-recomendaciones");
+const btnAnterior = document.querySelector(".btn-carrusel-anterior");
+const btnSiguiente = document.querySelector(".btn-carrusel-siguiente");
+
+function desplazarCarrusel(direccion) {
+  if (!carrusel) return;
+
+  const tarjeta = carrusel.querySelector(".tarjeta-recomendacion");
+
+  if (!tarjeta) return;
+
+  const desplazamiento =
+    tarjeta.getBoundingRect().width +
+    parseFloat(getComputedStyle(carrusel).gap || 0);
+
+  carrusel.scrollBy({
+    left: direccion * desplazamiento,
+    behavior: "smooth"
+  });
+}
+
+btnAnterior?.addEventListener("click", () => {
+  desplazarCarrusel(-1);
+});
+
+btnSiguiente?.addEventListener("click", () => {
+  desplazarCarrusel(1);
+});
+
+    
 </body>
 </html>

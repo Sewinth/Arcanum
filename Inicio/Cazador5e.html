@@ -190,6 +190,24 @@
       outline-offset: 4px;
     }    
 
+    /* =========================================================
+       Galería Horizontal
+       ========================================================= */
+    .galeria-horizontal {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .galeria-horizontal.dos-imagenes img {
+      width: calc((100% - 15px) / 2);
+      height: 220px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
     /* Desplegables */
     details {
       margin-top: 25px;

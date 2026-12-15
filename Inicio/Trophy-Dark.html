@@ -670,20 +670,23 @@
       border-radius: 4px;
       object-fit: cover;
     }
-
-    /* Encuadres específicos de imágenes, cuando se usan estas clases. */
-    .card img.deltagreen-img,
-    .tarjeta-recomendacion img.deltagreen-img {
-      object-fit: cover;
-      object-position: center 100%;
-    }
-
-    .card img.forbiddenlands-img,
-    .tarjeta-recomendacion img.forbiddenlands-img {
-      object-fit: cover;
-      object-position: center 25%;
-    }
-
+    
+       .tarjeta-recomendacion img.encuadre-ForbiddenLands {
+  object-position: center 45%;
+}
+    .tarjeta-recomendacion img.encuadre-NGH {
+  object-position: center 20%;
+}
+    .tarjeta-recomendacion img.encuadre-PunkTerra {
+  object-position: center 75%;
+}
+    .tarjeta-recomendacion img.encuadre-TotV {
+  object-position: center 0%;
+}
+    .tarjeta-recomendacion img.encuadre-Tinta {
+  object-position: center 20%;
+}
+    
     .tarjeta-recomendacion h3 {
       margin: 12px 0 5px;
       color: var(--heading-color);
@@ -1082,7 +1085,7 @@
     <h2>Explora otros juegos de rol</h2>
 
     <div class="carrusel-contenedor">
-      <div class="carrusel" id="carrusel">
+      <div class="carrusel" id="carrusel" aria-live="polite">
         <a href="Delta-Green.html" class="tarjeta-recomendacion">
           <img src="../imagenes/DG-Wallpaper.JPG" alt="Delta Green">
           <h3>Delta Green</h3>
@@ -1122,28 +1125,90 @@
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     // --- 1. LÓGICA DEL CARRUSEL ---
-    const carrusel = document.getElementById("carrusel");
-    const botonesCarrusel = document.querySelectorAll(".carrusel-controles button");
+      document.addEventListener("DOMContentLoaded", () => {
+  const carrusel = document.getElementById("carrusel");
+  const botones = document.querySelectorAll(".carrusel-controles button");
 
-    function moverCarrusel(direccion) {
-      const primeraTarjeta = carrusel.querySelector(".tarjeta-recomendacion");
-      if (!primeraTarjeta) return;
+  async function cargarRecomendaciones() {
+    const urlInicio = new URL("../Inicio.html", window.location.href);
+    const respuesta = await fetch(urlInicio);
 
-      const espacio = 15;
-      const desplazamiento = primeraTarjeta.offsetWidth + espacio;
-      const maximo = carrusel.scrollWidth - carrusel.clientWidth;
-      let nuevaPosicion = carrusel.scrollLeft + desplazamiento * direccion;
-
-      if (nuevaPosicion > maximo + 5) nuevaPosicion = 0;
-      if (nuevaPosicion < -5) nuevaPosicion = maximo;
-
-      carrusel.scrollTo({ left: nuevaPosicion, behavior: "smooth" });
+    if (!respuesta.ok) {
+      throw new Error(`No se pudo cargar Inicio.html: ${respuesta.status}`);
     }
 
-    if (carrusel && botonesCarrusel.length >= 2) {
-      botonesCarrusel.item(0).addEventListener("click", () => moverCarrusel(-1));
-      botonesCarrusel.item(1).addEventListener("click", () => moverCarrusel(1));
+    const html = await respuesta.text();
+    const inicio = new DOMParser().parseFromString(html, "text/html");
+
+    const fichas = Array.from(inicio.querySelectorAll(".systems .card")).filter((ficha) => {
+      const enlace = ficha.getAttribute("href");
+      return enlace
+        && new URL(enlace, urlInicio).pathname !== window.location.pathname
+        && ficha.querySelector("img")
+        && ficha.querySelector("h2");
+    });
+
+    if (fichas.length === 0) {
+      throw new Error("No se encontraron juegos para recomendar en Inicio.html");
     }
+
+    // Mezcla las fichas para seleccionar recomendaciones al azar.
+    for (let i = fichas.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fichas[i], fichas[j]] = [fichas[j], fichas[i]];
+    }
+
+    carrusel.replaceChildren();
+
+    fichas.slice(0, 6).forEach((ficha) => {
+      const imagenOriginal = ficha.querySelector("img");
+      const titulo = ficha.querySelector("h2").textContent.trim();
+      const sistema = ficha.querySelector("p")?.textContent.trim() || "";
+
+      const tarjeta = document.createElement("a");
+      tarjeta.className = "tarjeta-recomendacion";
+      tarjeta.href = new URL(ficha.getAttribute("href"), urlInicio).href;
+
+      const imagen = document.createElement("img");
+      imagen.src = new URL(imagenOriginal.getAttribute("src"), urlInicio).href;
+      imagen.alt = imagenOriginal.alt || titulo;
+      imagen.className = imagenOriginal.className;
+      imagen.loading = "lazy";
+
+      const encabezado = document.createElement("h3");
+      encabezado.textContent = titulo;
+
+      const descripcion = document.createElement("span");
+      descripcion.textContent = sistema;
+
+      tarjeta.append(imagen, encabezado, descripcion);
+      carrusel.append(tarjeta);
+    });
+  }
+
+  function moverCarrusel(direccion) {
+    const primeraTarjeta = carrusel.querySelector(".tarjeta-recomendacion");
+    if (!primeraTarjeta) return;
+
+    const desplazamiento = primeraTarjeta.offsetWidth + 15;
+    const maximo = carrusel.scrollWidth - carrusel.clientWidth;
+    let nuevaPosicion = carrusel.scrollLeft + desplazamiento * direccion;
+
+    if (nuevaPosicion > maximo + 5) nuevaPosicion = 0;
+    if (nuevaPosicion < -5) nuevaPosicion = maximo;
+
+    carrusel.scrollTo({ left: nuevaPosicion, behavior: "smooth" });
+  }
+
+  if (carrusel && botones.length >= 2) {
+    botones[0].addEventListener("click", () => moverCarrusel(-1));
+    botones[1].addEventListener("click", () => moverCarrusel(1));
+  }
+
+  cargarRecomendaciones().catch((error) => {
+    console.error("Error al cargar las recomendaciones:", error);
+  });
+});
 
     // --- 2. ESCENARIO 3D DE DADOS ---
     function crearHTMLCubo(id, claseColor) {

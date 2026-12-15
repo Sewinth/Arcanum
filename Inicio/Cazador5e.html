@@ -1022,6 +1022,8 @@ rápidos o duros no tienen por qué ser musculosos, gráciles ni corpulentos. Al
   ARCHIVO DE ROL · BIBLIOTECA PERSONAL
 </footer>
 
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
   const carrusel = document.querySelector("#carrusel-recomendaciones");
 const btnAnterior = document.querySelector(".btn-carrusel-anterior");
 const btnSiguiente = document.querySelector(".btn-carrusel-siguiente");
@@ -1050,7 +1052,8 @@ btnAnterior?.addEventListener("click", () => {
 btnSiguiente?.addEventListener("click", () => {
   desplazarCarrusel(1);
 });
-
+}    
+</script>
     
 </body>
 </html>

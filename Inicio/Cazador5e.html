@@ -272,6 +272,105 @@
       padding: 0 20px;
     }
 
+        /* =========================================================
+       Recomendaciones y carrusel
+       ========================================================= */
+    .recomendaciones {
+      margin-top: 45px;
+    }
+
+    .recomendaciones h2 {
+      color: var(--heading-color);
+    }
+
+    .recomendaciones p {
+      color: var(--muted-text);
+    }
+
+    .carrusel-contenedor {
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .carrusel {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .carrusel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tarjeta-recomendacion {
+      box-sizing: border-box;
+      flex: 0 0 calc(50% - 8px);
+      padding: 12px;
+      border: 1px solid var(--card-border-color);
+      border-radius: 7px;
+      background: var(--card-color);
+      text-decoration: none;
+    }
+
+    .tarjeta-recomendacion img {
+      display: block;
+      width: 100%;
+      height: 130px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    /* Encuadres específicos de imágenes, cuando se usan estas clases. */
+    .card img.deltagreen-img,
+    .tarjeta-recomendacion img.deltagreen-img {
+      object-fit: cover;
+      object-position: center 100%;
+    }
+
+    .card img.forbiddenlands-img,
+    .tarjeta-recomendacion img.forbiddenlands-img {
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .tarjeta-recomendacion h3 {
+      margin: 12px 0 5px;
+      color: var(--heading-color);
+    }
+
+    .tarjeta-recomendacion span {
+      color: var(--muted-text);
+      font-size: 0.85rem;
+    }
+
+    .tarjeta-recomendacion:hover {
+      border-color: var(--accent-color);
+    }
+
+    .carrusel-controles {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .carrusel-controles button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--control-border-color);
+      border-radius: 50%;
+      background: var(--card-color);
+      color: var(--heading-color);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .carrusel-controles button:hover {
+      background: var(--accent-color);
+      color: #fff;
+    
     footer {
       border-top: 1px solid var(--border-color);
       padding: 28px 15px;

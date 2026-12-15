@@ -1024,35 +1024,29 @@ rápidos o duros no tienen por qué ser musculosos, gráciles ni corpulentos. Al
 
   <script>
   document.addEventListener("DOMContentLoaded", () => {
-  const carrusel = document.querySelector("#carrusel-recomendaciones");
-const btnAnterior = document.querySelector(".btn-carrusel-anterior");
-const btnSiguiente = document.querySelector(".btn-carrusel-siguiente");
+    const carrusel = document.querySelector("#carrusel-recomendaciones");
+    const btnAnterior = document.querySelector(".btn-carrusel-anterior");
+    const btnSiguiente = document.querySelector(".btn-carrusel-siguiente");
 
-function desplazarCarrusel(direccion) {
-  if (!carrusel) return;
+    function desplazarCarrusel(direccion) {
+      if (!carrusel) return;
 
-  const tarjeta = carrusel.querySelector(".tarjeta-recomendacion");
+      const tarjeta = carrusel.querySelector(".tarjeta-recomendacion");
+      if (!tarjeta) return;
+  
+      const desplazamiento =
+        tarjeta.getBoundingRect().width +
+        parseFloat(getComputedStyle(carrusel).gap || 0);
+  
+      carrusel.scrollBy({
+        left: direccion * desplazamiento,
+        behavior: "smooth"
+      });
+    }
 
-  if (!tarjeta) return;
-
-  const desplazamiento =
-    tarjeta.getBoundingRect().width +
-    parseFloat(getComputedStyle(carrusel).gap || 0);
-
-  carrusel.scrollBy({
-    left: direccion * desplazamiento,
-    behavior: "smooth"
-  });
-}
-
-btnAnterior?.addEventListener("click", () => {
-  desplazarCarrusel(-1);
-});
-
-btnSiguiente?.addEventListener("click", () => {
-  desplazarCarrusel(1);
-});
-}    
+btnAnterior?.addEventListener("click", () => desplazarCarrusel(-1));
+btnSiguiente?.addEventListener("click", () => desplazarCarrusel(1));
+});  
 </script>
     
 </body>

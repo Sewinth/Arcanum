@@ -1,1 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>La Llamada de Cthulhu — Arcanum del Rol</title>
+
+  <link rel="icon" type="image/webp" href="../imagenes/01_Icono_Pestaña.webp">
+
+  <style>
+    :root {
+      --bg-color: #111;
+      --surface-color: #181818;
+      --card-color: #1b1b1b;
+      --border-color: #333;
+      --card-border-color: #34302d;
+      --control-border-color: #45413d;
+      --heading-color: #c9b9a5;
+      --text-color: #e5e0d8;
+      --hr-color: #45413d;
+      --muted-text: #aaa49b;
+      --accent-color: #a65c52;
+      --accent-light: #c86f64;
+      --bone-color: #9e968b;
+      --font-family: "Barlow", "Barlow Semi Condensed", sans-serif;
+    }
+
+        body {
+      max-width: 900px;
+      margin: 0px auto;
+      padding: 0px;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-family);
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10px;
+      z-index: -2;
+      background-image: url("../imagenes/CoC_Logo.webp");
+      background-repeat: repeat;
+      background-position: center;
+      background-size: 494px 505px;
+      filter: blur(2px);
+      opacity: 0.90;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+    
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(17, 17, 17, 0.72);
+      pointer-events: none;
+    }
+    a {
+      color: var(--accent-color);
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--heading-color);
+    }
+    h4 {
+      margin: 22px 0 10px;
+      color: var(--heading-color);
+      font-size: 1.05em;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    h5 {
+      margin: 19px 0 8px;
+      color: var(--heading-color);
+      font-size: 1.05em;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    ul,
+    ol {
+      margin-bottom: 20px;
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1.5px solid var(--hr-color);
+      opacity: 1;
+    }
+
+    /* =========================================================
+       Cabecera
+       ========================================================= */
+    .hero-cabecera {
+      position: sticky;
+      top: -230px;
+      z-index: 1000;
+      box-sizing: border-box;
+      width: 100vw;
+      height: 300px;
+      margin: 0 0 30px calc(50% - 50vw);
+      overflow: hidden;
+      border-bottom: 2px solid var(--accent-color);
+      text-align: center;
+    }
+
+     .cabecera {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.45);
+    }
+
+     .hero-contenido {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+ 
+    .hero-contenido h1 {
+      margin: 0;
+      color: var(--heading-color);
+      font-size: clamp(35px, 5vw, 46px);
+      font-weight: normal;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--text-color);
+      font-size: 18px;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+    }
+
+     .hero-nav {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      box-sizing: border-box;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 12px;
+      margin: 0;
+      padding: 8px;
+      background: rgba(17, 17, 17, 0);
+      backdrop-filter: blur(0px);
+      }
+
+    .btn-cabecera {
+      padding: 7px 16px;
+      border: 1px solid var(--accent-color);
+      border-radius: 4px;
+      background: rgba(17, 17, 17, 0.85);
+      color: #e5e0d8;
+      font-family: "Barlow", "Barlow Semi Condensed", sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-cabecera:hover {
+      background: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .btn-cabecera:focus-visible {
+      outline: 3px solid var(--accent-light);
+      outline-offset: 4px;
+    }    
+
+    /* =========================================================
+       Galería Horizontal
+       ========================================================= */
+    .galeria-horizontal {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .galeria-horizontal.dos-imagenes img {
+      width: calc((100% - 15px) / 2);
+      height: 220px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .galeria-horizontal.dos-imagenes .hunter-2 {
+      object-position: center 40%;
+    }
+    
+    .galeria-horizontal.dos-imagenes .hunter-1 {
+      object-position: center 0%;
+    }
+
+    /* Desplegables */
+    details {
+      margin-top: 25px;
+      padding-left: 15px;
+      border-left: 2px solid var(--accent-color);
+    }
+
+    summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      color: var(--accent-color);
+      content: "▸";
+      font-size: 1.3em;
+      line-height: 1.2;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .summary-title {
+      display: block;
+      color: var(--heading-color);
+      font-size: 1.3em;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    summary:hover .summary-title {
+      color: var(--accent-color);
+    }
+
+    .summary-desc {
+      display: block;
+      margin-top: 4px;
+      color: var(--bone-color);
+      font-size: 0.95em;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .details-content {
+      margin-top: 15px;
+      padding-left: 22px;
+    }
+
+    .details-content details .summary-title {
+      font-size: 1em;
+    }
+
+    /* Tablas */
+    table {
+      width: 100%;
+      margin: 25px 0;
+      border-collapse: collapse;
+      font-size: 0.95em;
+    }
+
+    th,
+    td {
+      padding: 12px 15px;
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-color);
+      color: var(--heading-color);
+    }
+
+    main {
+      box-sizing: border-box;
+      min-height: calc(100vh - 300px);
+      width: 100%;
+      padding: 0 20px;
+    }
+
+        /* =========================================================
+       Recomendaciones y carrusel
+       ========================================================= */
+    .recomendaciones {
+      margin-top: 45px;
+    }
+
+    .recomendaciones h2 {
+      color: var(--heading-color);
+    }
+
+    .recomendaciones p {
+      color: var(--muted-text);
+    }
+
+    .carrusel-contenedor {
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .carrusel {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .carrusel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tarjeta-recomendacion {
+      box-sizing: border-box;
+      flex: 0 0 calc(50% - 8px);
+      padding: 12px;
+      border: 1px solid var(--card-border-color);
+      border-radius: 7px;
+      background: var(--card-color);
+      text-decoration: none;
+    }
+
+    .tarjeta-recomendacion img {
+      display: block;
+      width: 100%;
+      height: 130px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .tarjeta-recomendacion img.encuadre-DeltaGreen {
+  object-position: center 100%;
+}
+    .tarjeta-recomendacion img.encuadre-ForbiddenLands {
+  object-position: center 45%;
+}
+    .tarjeta-recomendacion img.encuadre-NGH {
+  object-position: center 20%;
+}
+    .tarjeta-recomendacion img.encuadre-PunkTerra {
+  object-position: center 75%;
+}
+    .tarjeta-recomendacion img.encuadre-TotV {
+  object-position: center 0%;
+}
+    .tarjeta-recomendacion img.encuadre-Tinta {
+  object-position: center 20%;
+}
+
+    /* Encuadres específicos de imágenes, cuando se usan estas clases. */
+    .tarjeta-recomendacion h3 {
+      margin: 12px 0 5px;
+      color: var(--heading-color);
+    }
+
+    .tarjeta-recomendacion span {
+      color: var(--muted-text);
+      font-size: 0.85rem;
+    }
+
+    .tarjeta-recomendacion:hover {
+      border-color: var(--accent-color);
+    }
+
+    .carrusel-controles {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .carrusel-controles button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--control-border-color);
+      border-radius: 50%;
+      background: var(--card-color);
+      color: var(--heading-color);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .carrusel-controles button:hover {
+      background: var(--accent-color);
+      color: #fff;
+    }
+
+    
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 15px;
+      color: var(--muted-text);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+
+
+     @media (max-width: 650px) {
+  .tarjeta-recomendacion {
+    flex: 0 0 85%;
+      }
+      .hero-cabecera {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero-cabecera">
+    <img
+      src="../imagenes/Cthulhu_RPG_Wallpaper.jpg"
+      alt=""
+      class="cabecera"
+      fetchpriority="high">
+
+    <div class="hero-contenido">
+      <h1>La Llamada de Cthulhu</h1>
+      <p class="subtitle"><em>XXXXXXXX</em></p>
+
+      <nav class="hero-nav" aria-label="Navegación principal">
+        <a href="../Inicio.html" class="btn-cabecera">Inicio</a>
+        <a href="../Blog/Entrada.html" class="btn-cabecera">Blog</a>
+        <a href="../Inicio/Sobre_Mi.html" class="btn-cabecera">Sobre Mi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="contenido">
+      <p><em><strong>La Llamada de Cthulhu</strong> es un juego de rol </em></p>
+      <h2>Basic Roleplaying</h2>
+      <p><em><strong></strong> <strong></strong></em></p>
+      <p><em></em></p>
+
+    <div class="details-content">
+      <div class="galeria-horizontal dos-imagenes">
+        <img class="hunter-2" src="../imagenes/CoC1.png" alt="Descripción de la primera imagen">
+        <img class="hunter-1" src="../imagenes/Coc3.png" alt="Descripción de la segunda imagen">
+      </div>
+    </div>
+      
+      <details>
+    <summary>
+      <div class="summary-header">
+        <span class="summary-title">MECÁNICAS BÁSICAS</span>
+        <span class="summary-desc">XXXXXXXXXXX</span>
+      </div>
+    </summary>
+
+    <div class="details-content">
+      <p>XXXXXXXXXX</p>
+      <ul>
+        <li>XXXXXXX</li>
+      </ul>
+    </div>
+  </details>
+
+      <hr>
+      
+      <section class="recomendaciones">
+    <h2>Explora otros juegos de rol</h2>
+
+    <div class="carrusel-contenedor">
+      <div class="carrusel" id="carrusel" aria-live="polite">
+        <a href="Delta-Green.html" class="tarjeta-recomendacion">
+          <img src="../imagenes/DG-Wallpaper.JPG" alt="Delta Green">
+          <h3>Delta Green</h3>
+          <span>Investigación y horror</span>
+        </a>
+
+        <a href="Alien-RPG.html" class="tarjeta-recomendacion">
+          <img src="../imagenes/Alien_RPG_Wallpaper.jpeg" alt="Alien RPG">
+          <h3>Alien RPG</h3>
+          <span>Terror y supervivencia</span>
+        </a>
+
+        <a href="Forbidden-Lands.html" class="tarjeta-recomendacion">
+          <img src="../imagenes/Forbidden_Lands_Wallpaper.jpeg" alt="Forbidden Lands">
+          <h3>Forbidden Lands</h3>
+          <span>Fantasía oscura y exploración</span>
+        </a>
+
+        <a href="/La-Llamada-de-Cthulhu.html" class="tarjeta-recomendacion">
+          <img src="../imagenes/Cthulhu_RPG_Wallpaper.jpg" alt="La Llamada de Cthulhu">
+          <h3>La Llamada de Cthulhu</h3>
+          <span>Misterio, horror e investigación</span>
+        </a>
+      </div>
+
+      <div class="carrusel-controles">
+        <button type="button" aria-label="Anterior">&#8592;</button>
+        <button type="button" aria-label="Siguiente">&#8594;</button>
+      </div>
+    </div>
+  </section>
+</article>
+</main>   
+  
+<footer>
+  ARCHIVO DE ROL · BIBLIOTECA PERSONAL
+</footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+  const carrusel = document.getElementById("carrusel");
+  const botones = document.querySelectorAll(".carrusel-controles button");
+
+  async function cargarRecomendaciones() {
+    const urlInicio = new URL("../Inicio.html", window.location.href);
+    const respuesta = await fetch(urlInicio);
+
+    if (!respuesta.ok) {
+      throw new Error(`No se pudo cargar Inicio.html: ${respuesta.status}`);
+    }
+
+    const html = await respuesta.text();
+    const inicio = new DOMParser().parseFromString(html, "text/html");
+
+    const fichas = Array.from(inicio.querySelectorAll(".systems .card")).filter((ficha) => {
+      const enlace = ficha.getAttribute("href");
+      return enlace
+        && new URL(enlace, urlInicio).pathname !== window.location.pathname
+        && ficha.querySelector("img")
+        && ficha.querySelector("h2");
+    });
+
+    if (fichas.length === 0) {
+      throw new Error("No se encontraron juegos para recomendar en Inicio.html");
+    }
+
+    // Mezcla las fichas para seleccionar recomendaciones al azar.
+    for (let i = fichas.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fichas[i], fichas[j]] = [fichas[j], fichas[i]];
+    }
+
+    carrusel.replaceChildren();
+
+    fichas.slice(0, 6).forEach((ficha) => {
+      const imagenOriginal = ficha.querySelector("img");
+      const titulo = ficha.querySelector("h2").textContent.trim();
+      const sistema = ficha.querySelector("p")?.textContent.trim() || "";
+
+      const tarjeta = document.createElement("a");
+      tarjeta.className = "tarjeta-recomendacion";
+      tarjeta.href = new URL(ficha.getAttribute("href"), urlInicio).href;
+
+      const imagen = document.createElement("img");
+      imagen.src = new URL(imagenOriginal.getAttribute("src"), urlInicio).href;
+      imagen.alt = imagenOriginal.alt || titulo;
+      imagen.className = imagenOriginal.className;
+      imagen.loading = "lazy";
+
+      const encabezado = document.createElement("h3");
+      encabezado.textContent = titulo;
+
+      const descripcion = document.createElement("span");
+      descripcion.textContent = sistema;
+
+      tarjeta.append(imagen, encabezado, descripcion);
+      carrusel.append(tarjeta);
+    });
+  }
+
+  function moverCarrusel(direccion) {
+    const primeraTarjeta = carrusel.querySelector(".tarjeta-recomendacion");
+    if (!primeraTarjeta) return;
+
+    const desplazamiento = primeraTarjeta.offsetWidth + 15;
+    const maximo = carrusel.scrollWidth - carrusel.clientWidth;
+    let nuevaPosicion = carrusel.scrollLeft + desplazamiento * direccion;
+
+    if (nuevaPosicion > maximo + 5) nuevaPosicion = 0;
+    if (nuevaPosicion < -5) nuevaPosicion = maximo;
+
+    carrusel.scrollTo({ left: nuevaPosicion, behavior: "smooth" });
+  }
+
+  if (carrusel && botones.length >= 2) {
+    botones[0].addEventListener("click", () => moverCarrusel(-1));
+    botones[1].addEventListener("click", () => moverCarrusel(1));
+  }
+
+  cargarRecomendaciones().catch((error) => {
+    console.error("Error al cargar las recomendaciones:", error);
+  });
+});
+</script>
+    
+</body>
+</html>

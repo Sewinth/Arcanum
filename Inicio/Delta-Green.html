@@ -445,7 +445,7 @@
       <p class="subtitle"><em>Prepárate para el fin de todo… y de cuánto de todo ello podrás ver porque todavía sigues con vida.</em></p>
 
       <nav class="hero-nav" aria-label="Navegación principal">
-        <a href="../Inicio.html" class="btn-cabecera">Inicio</a>
+        <a href="../Index.html" class="btn-cabecera">Inicio</a>
         <a href="../Blog/Entrada.html" class="btn-cabecera">Blog</a>
         <a href="../Inicio/Sobre_Mi.html" class="btn-cabecera">Sobre Mi</a>
       </nav>
@@ -533,11 +533,11 @@
   const botones = document.querySelectorAll(".carrusel-controles button");
 
   async function cargarRecomendaciones() {
-    const urlInicio = new URL("../Inicio.html", window.location.href);
+    const urlInicio = new URL("../Index.html", window.location.href);
     const respuesta = await fetch(urlInicio);
 
     if (!respuesta.ok) {
-      throw new Error(`No se pudo cargar Inicio.html: ${respuesta.status}`);
+      throw new Error(`No se pudo cargar Index.html: ${respuesta.status}`);
     }
 
     const html = await respuesta.text();
@@ -552,7 +552,7 @@
     });
 
     if (fichas.length === 0) {
-      throw new Error("No se encontraron juegos para recomendar en Inicio.html");
+      throw new Error("No se encontraron juegos para recomendar en Index.html");
     }
 
     // Mezcla las fichas para seleccionar recomendaciones al azar.

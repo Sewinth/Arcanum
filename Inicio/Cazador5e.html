@@ -448,7 +448,7 @@
 mayoría del mundo no sabe de ellas, o se niega a reconocer su presencia.</em></p>
 
       <nav class="hero-nav" aria-label="Navegación principal">
-        <a href="../Index.html" class="btn-cabecera">Inicio</a>
+        <a href="../index.html" class="btn-cabecera">Inicio</a>
         <a href="../Blog/Entrada.html" class="btn-cabecera">Blog</a>
         <a href="../Inicio/Sobre_Mi.html" class="btn-cabecera">Sobre Mi</a>
       </nav>
@@ -1081,11 +1081,11 @@ Ventajas que hacen a un Cazador mejor que la mayoría de gente, al menos en lo q
   const botones = document.querySelectorAll(".carrusel-controles button");
 
   async function cargarRecomendaciones() {
-    const urlInicio = new URL("../Index.html", window.location.href);
+    const urlInicio = new URL("../index.html", window.location.href);
     const respuesta = await fetch(urlInicio);
 
     if (!respuesta.ok) {
-      throw new Error(`No se pudo cargar Index.html: ${respuesta.status}`);
+      throw new Error(`No se pudo cargar index.html: ${respuesta.status}`);
     }
 
     const html = await respuesta.text();
@@ -1100,7 +1100,7 @@ Ventajas que hacen a un Cazador mejor que la mayoría de gente, al menos en lo q
     });
 
     if (fichas.length === 0) {
-      throw new Error("No se encontraron juegos para recomendar en Index.html");
+      throw new Error("No se encontraron juegos para recomendar en index.html");
     }
 
     // Mezcla las fichas para seleccionar recomendaciones al azar.
